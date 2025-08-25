@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Organize Your Tasks</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; background: #f9f9f9; color: #333; }
+    header { background: #4f46e5; color: white; padding: 60px 20px; text-align: center; }
+    header h1 { font-size: 3rem; }
+    header p { font-size: 1.2rem; margin: 10px 0; }
+    header button { background: #fbbf24; border: none; padding: 10px 20px; font-size: 1rem; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+    header button:hover { background: #f59e0b; }
+    
+    section { padding: 60px 20px; text-align: center; opacity: 0; transform: translateY(40px); transition: all 0.7s ease-in-out; }
+    section.visible { opacity: 1; transform: translateY(0); }
+
+    .features, .reviews, .pricing { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); flex: 1 1 250px; max-width: 300px; }
+
+    .card h3 { margin-bottom: 10px; color: #4f46e5; }
+    .card p { font-size: 0.95rem; }
+
+    .pricing .card { border: 2px solid #4f46e5; }
+    .pricing .card h2 { margin-bottom: 10px; }
+    .pricing .card button { background: #4f46e5; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; }
+    .pricing .card button:hover { background: #4338ca; }
+
+    footer { background: #111; color: white; text-align: center; padding: 20px; }
+    footer a { color: #fbbf24; margin: 0 10px; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2rem; }
+      .features, .reviews, .pricing { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>TaskFlow</h1>
+    <p>The easiest way to organize your daily tasks</p>
+    <button>Get Started</button>
+  </header>
+
+  <!-- Features -->
+  <section id="features">
+    <h2>Features</h2>
+    <div class="features">
+      <div class="card">
+        <h3>✔ Easy to Use</h3>
+        <p>Manage tasks with a clean and intuitive interface.</p>
+      </div>
+      <div class="card">
+        <h3>📅 Smart Scheduling</h3>
+        <p>Stay on track with reminders and calendars.</p>
+      </div>
+      <div class="card">
+        <h3>🔒 Secure</h3>
+        <p>Your data is safe with end-to-end encryption.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews">
+    <h2>What Our Users Say</h2>
+    <div class="reviews">
+      <div class="card">
+        <p>"TaskFlow changed how I organize my work. Super easy and powerful!"</p>
+        <h4>- Sarah J.</h4>
+      </div>
+      <div class="card">
+        <p>"Finally, an app that keeps me productive and stress-free."</p>
+        <h4>- Mike R.</h4>
+      </div>
+      <div class="card">
+        <p>"Best task manager ever. Highly recommend to everyone."</p>
+        <h4>- Emma L.</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="pricing">
+      <div class="card">
+        <h2>Free</h2>
+        <p>Basic features for personal use.</p>
+        <button>Choose</button>
+      </div>
+      <div class="card">
+        <h2>Pro</h2>
+        <p>Advanced features for professionals.</p>
+        <button>Choose</button>
+      </div>
+      <div class="card">
+        <h2>Team</h2>
+        <p>Collaborate with your team easily.</p>
+        <button>Choose</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Contact us: <a href="mailto:support@taskflow.com">support@taskflow.com</a></p>
+    <p>
+      <a href="#">Twitter</a> | 
+      <a href="#">Facebook</a> | 
+      <a href="#">LinkedIn</a>
+    </p>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100){
+          section.classList.add("visible");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
